@@ -1,0 +1,304 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(#94a3b8, #60a5fa, #0f172a);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+/*  Sun */
+.sun {
+  position: absolute;
+  top: 40px;
+  right: 60px;
+  width: 90px;
+  height: 90px;
+  background: radial-gradient(circle, #fde047, #f59e0b);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+/*  Rain */
+.rain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.rain span {
+  position: absolute;
+  width: 2px;
+  height: 18px;
+  background: rgba(186, 230, 253, 0.9);
+  animation: rainFall 1s linear infinite;
+}
+
+.rain span:nth-child(1) {
+  left: 10%;
+  animation-delay: 0s;
+}
+.rain span:nth-child(2) {
+  left: 20%;
+  animation-delay: 0.2s;
+}
+.rain span:nth-child(3) {
+  left: 30%;
+  animation-delay: 0.4s;
+}
+.rain span:nth-child(4) {
+  left: 40%;
+  animation-delay: 0.1s;
+}
+.rain span:nth-child(5) {
+  left: 50%;
+  animation-delay: 0.3s;
+}
+.rain span:nth-child(6) {
+  left: 60%;
+  animation-delay: 0.5s;
+}
+.rain span:nth-child(7) {
+  left: 70%;
+  animation-delay: 0.2s;
+}
+.rain span:nth-child(8) {
+  left: 80%;
+  animation-delay: 0.4s;
+}
+.rain span:nth-child(9) {
+  left: 90%;
+  animation-delay: 0.1s;
+}
+.rain span:nth-child(10) {
+  left: 95%;
+  animation-delay: 0.6s;
+}
+
+@keyframes rainFall {
+  from {
+    top: -20px;
+    opacity: 1;
+  }
+  to {
+    top: 100vh;
+    opacity: 0;
+  }
+}
+
+/*  Garden */
+.garden {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  z-index: 3;
+}
+
+/*  Grass Field */
+.grass-field {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 140px;
+  overflow: hidden;
+}
+
+.grass-field i {
+  position: absolute;
+  bottom: 0;
+  width: 4px;
+  height: 0;
+  background: linear-gradient(to top, #14532d, #22c55e);
+  border-radius: 10px;
+  transform-origin: bottom;
+  animation: grassGrow 2s ease-out forwards, grassWave 3s ease-in-out infinite;
+  left: calc(var(--i) * 2.5%);
+}
+
+/* Random heights for realism */
+.grass-field i:nth-child(odd) {
+  height: 80px;
+  animation-delay: 0.2s;
+}
+.grass-field i:nth-child(even) {
+  height: 120px;
+  animation-delay: 0.4s;
+}
+.grass-field i:nth-child(3n) {
+  height: 70px;
+}
+.grass-field i:nth-child(4n) {
+  height: 100px;
+}
+.grass-field i:nth-child(5n) {
+  height: 90px;
+}
+
+/* Wind animation */
+@keyframes grassWave {
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+/* Grow from bottom */
+@keyframes grassGrow {
+  from {
+    height: 0;
+  }
+}
+
+/* Flower container */
+.flower-container {
+  position: absolute;
+  bottom: 120px;
+  width: 200px;
+  height: 320px;
+  animation: sway 4s ease-in-out infinite;
+}
+
+.f1 {
+  left: 20%;
+}
+.f2 {
+  left: 45%;
+  transform: scale(1.1);
+}
+.f3 {
+  left: 70%;
+}
+
+@keyframes sway {
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+/* Stem */
+.stem {
+  position: absolute;
+  bottom: 0;
+  left: 96px;
+  width: 8px;
+  height: 0;
+  background: #16a34a;
+  border-radius: 10px;
+  animation: stemGrow 2s forwards;
+}
+
+@keyframes stemGrow {
+  to {
+    height: 220px;
+  }
+}
+
+/* Leaves */
+.leaf {
+  position: absolute;
+  width: 70px;
+  height: 35px;
+  background: #22c55e;
+  border-radius: 50%;
+  top: 150px;
+  opacity: 0;
+  animation: leafShow 1s forwards;
+  animation-delay: 1.8s;
+}
+
+.leaf.left {
+  left: 20px;
+  transform: rotate(-30deg);
+}
+.leaf.right {
+  right: 20px;
+  transform: rotate(30deg);
+}
+
+@keyframes leafShow {
+  to {
+    opacity: 1;
+  }
+}
+
+/*Flower */
+.flower {
+  position: absolute;
+  top: -20px;
+  left: 0;
+  right: 0;
+  margin: auto;
+  width: 140px;
+  height: 140px;
+  opacity: 0;
+  transform: scale(0);
+  animation: flowerShow 1.4s forwards;
+  animation-delay: 2.6s;
+}
+
+@keyframes flowerShow {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Rose petals */
+.rose .petal {
+  position: absolute;
+  width: 70px;
+  height: 90px;
+  background: radial-gradient(circle, #fb7185, #9f1239);
+  border-radius: 50% 50% 40% 40%;
+  top: 30px;
+  left: 35px;
+  transform-origin: bottom center;
+  animation: bloom 2s ease-in-out infinite alternate;
+}
+
+.p1 {
+  transform: rotate(0deg);
+}
+.p2 {
+  transform: rotate(45deg);
+}
+.p3 {
+  transform: rotate(-45deg);
+}
+
+.center {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background: #7f1d1d;
+  border-radius: 50%;
+  top: 55px;
+  left: 55px;
+}
+
+@keyframes bloom {
+  to {
+    transform: scale(1.05);
+  }
+}
+
+/* 🌿 Grass under each flower */
+.flower-grass {
+  width: 40px;
+  height: 20px;
+  background: #22c55e;
+  margin: 0 auto;
+  border-radius: 5px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
